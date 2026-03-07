@@ -1,0 +1,40 @@
+# Core Vedic Astrology Calculations
+pyswisseph==2.10.3.2        # Swiss Ephemeris - Core planetary calculations
+astral==3.2                 # Sunrise/sunset calculations for Panchanga
+timezonefinder==6.5.2       # Accurate timezone from coordinates
+
+# Web Framework
+fastapi==0.109.2            # Modern web framework
+uvicorn[standard]==0.27.1   # ASGI server with WebSocket support
+pydantic==2.6.1             # Data validation
+pydantic-settings==2.1.0    # Settings management from environment variables
+
+# Caching - Redis (optional — engine works without it)
+redis==5.0.1                # Redis client
+hiredis==2.3.2              # C parser for Redis (performance boost)
+
+# Date/Time Handling
+python-dateutil==2.8.2      # Powerful date/time extensions
+pytz==2024.1                # Comprehensive timezone database
+tzdata==2024.1              # IANA timezone database
+
+# Location Services
+geopy==2.4.1                # Geocoding and location services
+
+# HTTP Client
+httpx==0.26.0               # Async HTTP client for external APIs
+
+# JSON and Data Processing
+orjson==3.9.15              # Fast JSON parser (optional but recommended)
+python-multipart==0.0.9     # Form data parsing
+
+# Security
+python-jose[cryptography]==3.3.0  # JWT token handling
+passlib[bcrypt]==1.7.4      # Password hashing
+cryptography==42.0.2        # Cryptographic recipes
+
+# Utilities
+python-dotenv==1.0.1        # Load environment variables from .env
+
+# Performance - Multi-worker process management
+gunicorn==21.2.0            # WSGI/ASGI server for multi-process parallelism

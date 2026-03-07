@@ -1,0 +1,102 @@
+{
+  "test_subject": "Nuwan Samaranayake",
+  "purpose": "Primary reference chart for accuracy testing",
+  "birth_data": {
+    "name": "Nuwan Samaranayake",
+    "date": "1967-12-01",
+    "time": "08:20:00",
+    "datetime_iso": "1967-12-01T08:20:00",
+    "location": {
+      "name": "Colombo, Sri Lanka",
+      "latitude": 6.9271,
+      "longitude": 79.8612,
+      "timezone": "Asia/Colombo"
+    },
+    "calculation_settings": {
+      "ayanamsa": "LAHIRI",
+      "house_system": "W",
+      "node_type": "TRUE_NODE"
+    }
+  },
+  "expected_d1_positions": {
+    "ascendant": {
+      "longitude": 254.54,
+      "rashi": "Sagittarius",
+      "degrees_in_rashi": 14.54,
+      "nakshatra": "Purva Ashadha",
+      "pada": 1
+    },
+    "sun": {
+      "rashi": "Scorpio",
+      "degrees_in_rashi": 14.81,
+      "nakshatra": "Anuradha",
+      "pada": 4
+    },
+    "moon": {
+      "rashi": "Scorpio",
+      "degrees_in_rashi": 7.01,
+      "nakshatra": "Anuradha",
+      "pada": 2
+    },
+    "mars": {
+      "rashi": "Capricorn",
+      "degrees_in_rashi": 6.04,
+      "nakshatra": "Uttara Ashadha",
+      "pada": 3
+    },
+    "mercury": {
+      "rashi": "Libra",
+      "degrees_in_rashi": 29.83,
+      "nakshatra": "Vishakha",
+      "pada": 3
+    },
+    "jupiter": {
+      "rashi": "Leo",
+      "degrees_in_rashi": 11.71,
+      "nakshatra": "Magha",
+      "pada": 4
+    },
+    "venus": {
+      "rashi": "Virgo",
+      "degrees_in_rashi": 29.52,
+      "nakshatra": "Chitra",
+      "pada": 2
+    },
+    "saturn": {
+      "rashi": "Pisces",
+      "degrees_in_rashi": 12.30,
+      "nakshatra": "Uttara Bhadrapada",
+      "pada": 3,
+      "retrograde": true
+    },
+    "rahu": {
+      "rashi": "Aries",
+      "degrees_in_rashi": 3.95,
+      "nakshatra": "Ashwini",
+      "pada": 2,
+      "retrograde": true
+    },
+    "ketu": {
+      "rashi": "Libra",
+      "degrees_in_rashi": 3.95,
+      "nakshatra": "Chitra",
+      "pada": 4,
+      "retrograde": false
+    }
+  },
+  "notes": [
+    "This is the SINGLE SOURCE OF TRUTH for testing",
+    "ALL calculations must match these values within acceptable tolerance",
+    "Tolerance: ±0.01 degrees for planetary positions",
+    "Tolerance: ±0.5 degrees for divisional ascendant (being investigated)",
+    "No hardcoded values allowed in production code"
+  ],
+  "validation_checklist": [
+    "D1 planetary positions match within 0.01°",
+    "Ascendant nakshatra shows 'Purva Ashadha Pada 1'",
+    "Rahu/Ketu in correct rashis in all divisional charts",
+    "D9, D10 ascendants calculated precisely",
+    "Full dasha tree with dates generated",
+    "Shadbala shows numerical values (not labels)"
+  ]
+}
