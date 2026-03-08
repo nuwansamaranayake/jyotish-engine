@@ -1,9 +1,9 @@
 """
-Authentication Module
+Authentication Module — Disabled for Open Source
 
-API key authentication and authorization for Vedic Astro Engine.
+All endpoints are open. The dependency functions are retained as no-ops.
 """
 
-from .api_keys import APIKeyAuth, api_key_auth, get_api_key, get_optional_api_key
+from .api_keys import get_api_key, get_optional_api_key, require_admin_key
 
-__all__ = ["APIKeyAuth", "api_key_auth", "get_api_key", "get_optional_api_key"]
+__all__ = ["get_api_key", "get_optional_api_key", "require_admin_key"]

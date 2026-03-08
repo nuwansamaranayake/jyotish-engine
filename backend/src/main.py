@@ -62,9 +62,9 @@ app = FastAPI(
         "Jaimini astrology, KP astrology, Nadi astrology, Ashtakavarga, Varshaphal, and more."
     ),
     version="1.0.0",
-    docs_url="/docs" if settings.debug else None,
-    redoc_url="/redoc" if settings.debug else None,
-    openapi_url=f"{settings.api_v2_prefix}/openapi.json" if settings.debug else None,
+    docs_url="/docs",
+    redoc_url="/redoc",
+    openapi_url="/api/v2/openapi.json",
     lifespan=lifespan,
 )
 

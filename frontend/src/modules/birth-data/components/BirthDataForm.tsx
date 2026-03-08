@@ -10,11 +10,8 @@ import {
   Paper,
   Typography,
   Alert,
-  CircularProgress,
 } from '@mui/material';
-import { Save as SaveIcon } from '@mui/icons-material';
 import { LocationSearch } from './LocationSearch';
-import { profilesAPI } from '../api/profiles';
 import { isValidIANATimezone, formatTimezoneDisplay } from '@/services/geocoding/timezone-resolver';
 import type { BirthData } from '@/shared/types';
 
@@ -55,8 +52,6 @@ export function BirthDataForm({ onSubmit, initialData }: Props) {
     house_system: normalizeHouseSystem(initialData?.house_system),
   });
   
-  const [saving, setSaving] = useState(false);
-  const [saveMessage, setSaveMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const [showValidation, setShowValidation] = useState(false);
 
   const validationErrors = useMemo(() => {
@@ -114,26 +109,6 @@ export function BirthDataForm({ onSubmit, initialData }: Props) {
     }
 
     onSubmit(formData as BirthData);
-  };
-  
-  const handleSaveProfile = async () => {
-    if (!formData.name || !formData.birth_datetime || !formData.latitude || !formData.longitude) {
-      setSaveMessage({ type: 'error', text: 'Please fill all required fields before saving' });
-      return;
-    }
-    
-    setSaving(true);
-    setSaveMessage(null);
-    
-    try {
-      await profilesAPI.create(formData as BirthData);
-      setSaveMessage({ type: 'success', text: `Profile "${formData.name}" saved successfully!` });
-      setTimeout(() => setSaveMessage(null), 3000);
-    } catch (error) {
-      setSaveMessage({ type: 'error', text: 'Failed to save profile' });
-    } finally {
-      setSaving(false);
-    }
   };
   
   return (
@@ -216,36 +191,19 @@ export function BirthDataForm({ onSubmit, initialData }: Props) {
           sx={{ mt: 2 }}
         />
         
-        {saveMessage && (
-          <Alert severity={saveMessage.type} sx={{ mt: 2 }}>
-            {saveMessage.text}
-          </Alert>
-        )}
-
         {showValidation && validationErrors.length > 0 && (
           <Alert severity="warning" sx={{ mt: 2 }}>
             {validationErrors.join('. ')}
           </Alert>
         )}
 
-        <Box sx={{ mt: 3, display: 'flex', gap: 2 }}>
-          <Button
-            variant="outlined"
-            size="large"
-            startIcon={saving ? <CircularProgress size={20} /> : <SaveIcon />}
-            onClick={handleSaveProfile}
-            disabled={saving || !isFormValid}
-            sx={{ flex: 1 }}
-          >
-            {saving ? 'Saving...' : 'Save Profile'}
-          </Button>
-
+        <Box sx={{ mt: 3 }}>
           <Button
             type="submit"
             variant="contained"
             size="large"
+            fullWidth
             disabled={!isFormValid}
-            sx={{ flex: 2 }}
           >
             Calculate Chart
           </Button>

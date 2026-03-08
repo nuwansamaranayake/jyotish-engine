@@ -6,10 +6,12 @@ import axios from 'axios';
 import type { ChartGenerationRequest, ChartResponse } from '../types/chart.types';
 
 // API base URL: env var > localhost for dev > origin-relative for production
-const API_BASE = import.meta.env.VITE_API_URL
+const API_ROOT = import.meta.env.VITE_API_URL
     || (window.location.hostname === 'localhost'
-        ? 'http://localhost:8000'
-        : `${window.location.origin}/api`);
+        ? 'http://localhost:4200'
+        : window.location.origin);
+
+const API_BASE = `${API_ROOT}/api/v1`;
 
 console.log('API Configuration loaded:', { apiUrl: API_BASE });
 

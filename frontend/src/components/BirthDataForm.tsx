@@ -4,10 +4,8 @@
 
 import { useState } from 'react';
 import { geocodingService } from '../services/geocoding';
-import { storageService, type BirthDataProfile } from '../services/storageService';
 import { d1ChartAPI, formatBirthDataForAPI } from '../services/api';
 import type { ChartResponse } from '../types/chart.types';
-import SavedProfiles from './SavedProfiles';
 import ChartDisplay from './ChartDisplay';
 
 // Define types inline to avoid import issues
@@ -50,11 +48,9 @@ export default function BirthDataForm({ onSubmit }: BirthDataFormProps) {
   const [locationResults, setLocationResults] = useState<LocationResult[]>([]);
   const [showLocationDropdown, setShowLocationDropdown] = useState(false);
   const [isSearching, setIsSearching] = useState(false);
-  const [saveProfile, setSaveProfile] = useState(true);
   const [includeVarshaphal, setIncludeVarshaphal] = useState(false);
   const [varshaphalYear, setVarshaphalYear] = useState(new Date().getFullYear());
   const [generatedChart, setGeneratedChart] = useState<ChartResponse | null>(null);
-  const [profilesKey, setProfilesKey] = useState(0); // Force re-render of SavedProfiles
   const [isGenerating, setIsGenerating] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -93,50 +89,12 @@ export default function BirthDataForm({ onSubmit }: BirthDataFormProps) {
     setShowLocationDropdown(false);
   };
 
-  const handleLoadProfile = (profile: BirthDataProfile) => {
-    setFormData({
-      name: profile.name,
-      birth_date: profile.birth_date,
-      birth_time: profile.birth_time,
-      location_name: profile.location_name,
-      latitude: profile.latitude,
-      longitude: profile.longitude,
-      timezone: profile.timezone,
-      ayanamsa_type: profile.ayanamsa_type,
-      house_system: profile.house_system,
-    });
-    setLocationQuery(profile.location_name);
-    
-    // Scroll to form
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
     setIsGenerating(true);
     
     try {
-      // Save profile if checkbox is checked
-      if (saveProfile) {
-        const saved = storageService.saveProfile({
-          name: formData.name,
-          birth_date: formData.birth_date,
-          birth_time: formData.birth_time,
-          location_name: formData.location_name,
-          latitude: formData.latitude,
-          longitude: formData.longitude,
-          timezone: formData.timezone,
-          ayanamsa_type: formData.ayanamsa_type,
-          house_system: formData.house_system,
-        });
-        
-        if (saved) {
-          // Force SavedProfiles to re-render
-          setProfilesKey(prev => prev + 1);
-        }
-      }
-      
       // Combine date and time into ISO 8601 format
       // IMPORTANT: We want to send the LOCAL time, not convert it to UTC here
       // The backend will handle the timezone conversion using pytz
@@ -194,9 +152,6 @@ export default function BirthDataForm({ onSubmit }: BirthDataFormProps) {
       <h1 style={{ fontSize: '2rem', fontWeight: 'bold', marginBottom: '2rem', textAlign: 'center' }}>
         🌟 Create Birth Chart
       </h1>
-
-      {/* Saved Profiles Component */}
-      <SavedProfiles key={profilesKey} onLoadProfile={handleLoadProfile} />
 
       <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
         {/* Name Input */}
@@ -437,30 +392,6 @@ export default function BirthDataForm({ onSubmit }: BirthDataFormProps) {
               </div>
             </div>
           )}
-        </div>
-
-        {/* Save Profile Checkbox */}
-        <div>
-          <label style={{ 
-            display: 'flex', 
-            alignItems: 'center', 
-            gap: '0.5rem',
-            cursor: 'pointer',
-            padding: '0.75rem',
-            backgroundColor: '#f9fafb',
-            borderRadius: '0.5rem',
-            border: '1px solid #e5e7eb',
-          }}>
-            <input
-              type="checkbox"
-              checked={saveProfile}
-              onChange={(e) => setSaveProfile(e.target.checked)}
-              style={{ width: '1.25rem', height: '1.25rem', cursor: 'pointer' }}
-            />
-            <span style={{ fontSize: '0.875rem', fontWeight: '500' }}>
-              💾 Save this profile for later use
-            </span>
-          </label>
         </div>
 
         {/* Error Message */}

@@ -30,7 +30,7 @@ export interface BirthData {
 export const d1ChartAPI = {
   /**
    * Generate D1 Birth Chart
-   * Endpoint: POST /api/v1/charts/generate
+   * Endpoint: POST /charts/generate
    */
   async generate(birthData: BirthData) {
     // Backend expects flat birth data fields
@@ -44,7 +44,7 @@ export const d1ChartAPI = {
 export const divisionalChartsAPI = {
   /**
    * Calculate Divisional Charts (D1-D60)
-   * Endpoint: POST /api/v1/divisional/calculate
+   * Endpoint: POST /divisional/calculate
    */
   async calculate(birthData: BirthData, charts?: string[]) {
     const response = await apiClient.post('/divisional/calculate', {
@@ -56,10 +56,10 @@ export const divisionalChartsAPI = {
 
   /**
    * Get available charts info
-   * Endpoint: GET /api/v1/divisional/info
+   * Endpoint: GET /divisional/info
    */
   async getInfo() {
-    const response = await apiClient.get('/api/v1/divisional/info');
+    const response = await apiClient.get('/divisional/info');
     return response.data;
   },
 };
@@ -69,10 +69,10 @@ export const divisionalChartsAPI = {
 export const dashasAPI = {
   /**
    * Calculate Vimshottari Dasha
-   * Endpoint: POST /api/v1/dashas/vimshottari/calculate
+   * Endpoint: POST /dashas/vimshottari/calculate
    */
   async calculateVimshottari(birthData: BirthData) {
-    const response = await apiClient.post('/api/v1/dashas/vimshottari/calculate', {
+    const response = await apiClient.post('/dashas/vimshottari/calculate', {
       birth_data: birthData,
     });
     return response.data;
@@ -80,10 +80,10 @@ export const dashasAPI = {
 
   /**
    * Calculate Yogini Dasha
-   * Endpoint: POST /api/v1/dashas/yogini/calculate
+   * Endpoint: POST /dashas/yogini/calculate
    */
   async calculateYogini(birthData: BirthData) {
-    const response = await apiClient.post('/api/v1/dashas/yogini/calculate', {
+    const response = await apiClient.post('/dashas/yogini/calculate', {
       birth_data: birthData,
     });
     return response.data;
@@ -91,10 +91,10 @@ export const dashasAPI = {
 
   /**
    * Calculate Chara Dasha
-   * Endpoint: POST /api/v1/dashas/chara/calculate
+   * Endpoint: POST /dashas/chara/calculate
    */
   async calculateChara(birthData: BirthData) {
-    const response = await apiClient.post('/api/v1/dashas/chara/calculate', {
+    const response = await apiClient.post('/dashas/chara/calculate', {
       birth_data: birthData,
     });
     return response.data;
@@ -106,10 +106,10 @@ export const dashasAPI = {
 export const transitsAPI = {
   /**
    * Calculate Current Transits
-   * Endpoint: POST /api/v1/transits/current
+   * Endpoint: POST /transits/current
    */
   async calculateCurrent(birthData: BirthData) {
-    const response = await apiClient.post('/api/v1/transits/current', {
+    const response = await apiClient.post('/transits/current', {
       birth_data: birthData,
     });
     return response.data;
@@ -117,10 +117,10 @@ export const transitsAPI = {
 
   /**
    * Calculate Transits for Date Range
-   * Endpoint: POST /api/v1/transits/range
+   * Endpoint: POST /transits/range
    */
   async calculateRange(birthData: BirthData, startDate: string, endDate: string) {
-    const response = await apiClient.post('/api/v1/transits/range', {
+    const response = await apiClient.post('/transits/range', {
       birth_data: birthData,
       start_date: startDate,
       end_date: endDate,
@@ -134,7 +134,7 @@ export const transitsAPI = {
 export const kpAPI = {
   /**
    * KP Analysis
-   * Endpoint: POST /api/v1/kp/analyze
+   * Endpoint: POST /kp/analyze
    */
   async analyze(
     birthData: BirthData,
@@ -144,7 +144,7 @@ export const kpAPI = {
       include_significators?: boolean;
     }
   ) {
-    const response = await apiClient.post('/api/v1/kp/analyze', {
+    const response = await apiClient.post('/kp/analyze', {
       ...birthData,
       include_cusps: options?.include_cusps ?? true,
       include_ruling_planets: options?.include_ruling_planets ?? true,
@@ -159,10 +159,10 @@ export const kpAPI = {
 export const ashtakavargaAPI = {
   /**
    * Calculate Ashtakavarga
-   * Endpoint: POST /api/v1/ashtakavarga/calculate
+   * Endpoint: POST /ashtakavarga/calculate
    */
   async calculate(birthData: BirthData) {
-    const response = await apiClient.post('/api/v1/ashtakavarga/calculate', {
+    const response = await apiClient.post('/ashtakavarga/calculate', {
       birth_data: birthData,
     });
     return response.data;
@@ -174,10 +174,10 @@ export const ashtakavargaAPI = {
 export const yogasAPI = {
   /**
    * Detect All Yogas and Doshas
-   * Endpoint: POST /api/v1/yogas/detect-all
+   * Endpoint: POST /yogas/detect-all
    */
   async detectAll(birthData: BirthData) {
-    const response = await apiClient.post('/api/v1/yogas/detect-all', birthData);
+    const response = await apiClient.post('/yogas/detect-all', birthData);
     return response.data;
   },
 };
@@ -187,11 +187,11 @@ export const yogasAPI = {
 export const comprehensiveAPI = {
   /**
    * Download Complete Chart as JSON
-   * Endpoint: POST /api/v1/comprehensive/generate/download
+   * Endpoint: POST /comprehensive/generate/download
    */
   async downloadJSON(birthData: BirthData) {
     const response = await apiClient.post(
-      '/api/v1/comprehensive/generate/download',
+      '/comprehensive/generate/download',
       {
         name: birthData.name,
         birth_datetime: birthData.birth_datetime,
@@ -210,7 +210,7 @@ export const comprehensiveAPI = {
 
   /**
    * Generate Comprehensive Chart
-   * Endpoint: POST /api/v1/comprehensive/generate
+   * Endpoint: POST /comprehensive/generate
    */
   async generate(birthData: BirthData, options?: {
     include_dasha_systems?: string[];
@@ -220,7 +220,7 @@ export const comprehensiveAPI = {
     include_varshaphal?: boolean;
     varshaphal_year?: number;
   }) {
-    const response = await apiClient.post('/api/v1/comprehensive/generate', {
+    const response = await apiClient.post('/comprehensive/generate', {
       name: birthData.name,
       birth_datetime: birthData.birth_datetime,
       latitude: birthData.latitude,
