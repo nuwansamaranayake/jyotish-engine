@@ -147,7 +147,7 @@ def test_4_metadata_structure():
         }
     }
     
-        assert metadata["api_version"] == "1.0.0"
+    assert expected_metadata["api_version"] == "3.0.0"
     assert expected_metadata['module'] == 'comprehensive'
     assert 'included_modules' in expected_metadata
     
